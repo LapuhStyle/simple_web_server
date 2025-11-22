@@ -1,0 +1,25 @@
+POST:
+curl.exe -v -X POST -H "Content-Type: application/json" -d '{\"content\":\"Dima_Bond\"}' http://localhost:8082/notes/
+
+GET:
+curl.exe -v http://localhost:8082/notes/
+
+GET (id):
+curl.exe -v http://localhost:8082/notes/1
+
+PUT:
+curl.exe -v -X PUT -H "Content-Type: application/json" -d '{\"content\":\"Dima_Bondarenko\"}' http://localhost:8082/notes/1
+
+DELETE:
+curl.exe -v -X DELETE http://localhost:8082/notes/2
+
+Завершить прослушку порта:
+1. Узнать какой процесс его использует (Н/р: 24188 - номер задачи)
+2. taskkill 
+
+1. netstat -ano | findstr :8082
+2. taskkill /PID 24188 /F
+
+Исправить:
+1. После удаления заметки, id будет все равно расти при кажом добавлении и удалении (было 4 заметки (1,2,3,4), удалили две заметки (2,3), добавили одну заметку, GET/notes/ (1,4,5))
+Бесконечная инкрементация id без возможности корректировки
